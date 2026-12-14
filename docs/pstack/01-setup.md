@@ -29,18 +29,17 @@ You only override what you care about. A role with no line in the rule keeps the
 
 You might be wondering what happens if you use Auto. Set a role to `inherit-parent` or `auto` and pstack omits the subagent `model` field, so the subagent inherits your parent chat model. Both values mean the same thing, and neither is a model slug. For a panel role the value is a list, and one subagent runs per entry, so the list length sets the panel size. Setup also configures `swarm workers`, the default model for every `$swarm` worker unless a race names a model for each arm.
 
-## Use separate profiles in T3
+## Share one model sheet in T3
 
-The `t3-pstack` plugin normally shares one model sheet across Claude and Codex. The routing rule in [AGENTS.MD](../../AGENTS.MD) overrides that selection for this setup:
+Claude and Codex in T3 share [the tracked model sheet](../../config/t3-pstack/models.md). Standalone Codex still uses the role file above.
 
-- Codex chats read `${CODEX_HOME:-$HOME/.codex}/t3-pstack-models.md`, linked to [the Codex profile](../../config/t3-pstack/codex-models.md).
-- Claude chats read `${CLAUDE_CONFIG_DIR:-$HOME/.claude}/t3-pstack-models.md`, linked to [the Claude profile](../../config/t3-pstack/claude-models.md).
+Point all three symlinks at `~/Projects/agent-scripts/config/t3-pstack/models.md` in the main checkout.
 
-Both profiles live in this repository. Each profile has its own role models, reasoning settings, and panels. Setup changes only the current host's resolved profile. Keep both host links separate when rerunning the plugin's setup, which normally links both hosts to its shared sheet.
+- `${XDG_CONFIG_HOME:-$HOME/.config}/t3-pstack/models.md`
+- `${CLAUDE_CONFIG_DIR:-$HOME/.claude}/t3-pstack-models.md`
+- `${CODEX_HOME:-$HOME/.codex}/t3-pstack-models.md`
 
-The Codex profile preserves the local Codex choices in T3 target syntax. Mixed panels still dispatch Claude entries through `claudeAgent` and GPT entries through `codex`. Standalone Codex continues to use the local port's role file above.
-
-This selection is a user-instruction override, not a change to the plugin. It requires the shared `AGENTS.MD` routing rule to be loaded. Start a new chat after changing that rule.
+T3 plugin setup writes through the shared link. Review changes in the main checkout before committing.
 
 ## Accept the verification offer, or don't
 

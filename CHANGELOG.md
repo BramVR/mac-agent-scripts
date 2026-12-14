@@ -5,7 +5,7 @@ summary: Timeline of guardrail helper changes mirrored from Sweetistics and rela
 # Changelog
 
 ## Unreleased
-- Routed T3 pstack Fable roles and panel seats in the Claude and Codex model profiles to Fable 5.2 (`claude-fable-5-2`).
+- Claude and Codex in T3 now share one pstack model sheet. GPT-6.3 Astra handles builds, Opus 5.5 handles judgment and prose, and Opus and Gemini cross-judge arena runs.
 - Added `statechart-report`: renders `t3-pstack:statechart` output as an interactive Pele report (Field Notes theme) with per-failure step replay, rule status, TLC traces, and bounds.
 - Isolated T3 plugin pstack from personal terminal skills with per-provider presets and a Claude launcher that preserves SDK settings.
 
