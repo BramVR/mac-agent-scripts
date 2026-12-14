@@ -47,6 +47,27 @@ DRAFT_REPORT = {
 }
 
 
+class ReviewerDefaultsTests(unittest.TestCase):
+    def test_engine_selection(self) -> None:
+        claude = ("claude", "claude-opus-5-5", "high", None)
+        codex = ("codex", "gpt-6.3-astra", "xhigh", None)
+        for env, flags, expected in [
+            ({}, [], [claude]),
+            ({"AUTOREVIEW_ENGINE": "codex"}, [], [codex]),
+            ({"AUTOREVIEW_ENGINE": "claude"}, ["--engine", "codex"], [codex]),
+            ({}, ["--panel"], [claude, codex]),
+        ]:
+            with self.subTest(env=env, flags=flags), mock.patch.dict(os.environ, env, clear=True):
+                with mock.patch.object(sys, "argv", ["autoreview", *flags]):
+                    reviewers = AUTOREVIEW.reviewer_args(AUTOREVIEW.parse_args())
+                self.assertEqual([(r.engine, r.model, r.thinking, r.fallback_model) for r in reviewers], expected)
+
+    def test_invalid_engine_does_not_fall_back_to_claude(self) -> None:
+        with mock.patch.dict(os.environ, {"AUTOREVIEW_ENGINE": "unknown"}, clear=True):
+            with mock.patch.object(sys, "argv", ["autoreview"]), self.assertRaises(SystemExit):
+                AUTOREVIEW.parse_args()
+
+
 class AutoreviewCursorTests(unittest.TestCase):
     def test_extract_json_prefers_terminal_result_event(self) -> None:
         stream = "\n".join(

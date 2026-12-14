@@ -5,6 +5,7 @@ summary: Timeline of guardrail helper changes mirrored from Sweetistics and rela
 # Changelog
 
 ## Unreleased
+- AutoReview now defaults to Claude Opus 5.5 at high effort and requires Claude Code 2.1.280+ for that model. Use `--engine codex` for GPT-6.3 Astra at xhigh effort.
 - Claude and Codex in T3 now share one pstack model sheet. GPT-6.3 Astra handles builds, Opus 5.5 handles judgment and prose, and Opus and Gemini cross-judge arena runs.
 - Added `statechart-report`: renders `t3-pstack:statechart` output as an interactive Pele report (Field Notes theme) with per-failure step replay, rule status, TLC traces, and bounds.
 - Isolated T3 plugin pstack from personal terminal skills with per-provider presets and a Claude launcher that preserves SDK settings.
